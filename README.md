@@ -17,7 +17,7 @@ The script reads the `.xccolortheme` plists from `SourceEditor.framework`. Color
 | --- | --- |
 | `palettes/xcode-{light,dark}.json` | Raw extracted palette |
 | `lua/xcode/palettes/{light,dark}.lua` | Neovim palettes (generated) |
-| `ghostty/themes/Xcode Default {Light,Dark}` | Ghostty themes (generated) |
+| `ghostty/themes/Xcode {Light,Dark} Default` | Ghostty themes (generated) |
 
 `lua/xcode/init.lua` assigns the palette colors to Neovim highlight groups. You edit this file by hand.
 
@@ -80,7 +80,7 @@ cp ghostty/themes/* ~/.config/ghostty/themes/
 Then put this in `~/.config/ghostty/config` so the theme follows the macOS appearance:
 
 ```
-theme = light:Xcode Default Light,dark:Xcode Default Dark
+theme = light:Xcode Light Default,dark:Xcode Dark Default
 ```
 
-Xcode has no ANSI terminal colors, so the script builds the 16-color palette from Xcode's syntax colors. The mapping is in `ansi()` in `scripts/extract.py`. For example, red is the string color, magenta is the keyword color, and green is Xcode's console prompt color.
+Xcode has no ANSI terminal colors, so the script builds the 16-color palette from Xcode's syntax colors. The mapping is in `ansi()` in `scripts/extract.py`. It follows the slot mapping of [lunacookies/vim-colors-xcode](https://github.com/lunacookies/vim-colors-xcode) (also used by Ghostty's bundled Xcode themes), filled with the current Xcode colors. For example, red is the string color, magenta is the keyword color, and green is the project-function color.

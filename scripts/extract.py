@@ -8,7 +8,7 @@ Usage:
 Outputs (relative to the repo root):
     palettes/xcode-{light,dark}.json       raw extracted palette (hex, sRGB)
     lua/xcode/palettes/{light,dark}.lua    Neovim palette modules
-    ghostty/themes/Xcode Default {Light,Dark}
+    ghostty/themes/Xcode {Light,Dark} Default
 """
 
 from __future__ import annotations
@@ -139,26 +139,28 @@ def xcode_version(xcode: Path) -> str:
 # ANSI palette for terminals (Xcode has no ANSI colors; derive from syntax)
 # --------------------------------------------------------------------------- #
 def ansi(p: dict, variant: str) -> list[str]:
-    dark = variant == "dark"
+    """Slot -> role mapping follows lunacookies/vim-colors-xcode's `Term colors`
+    (which Ghostty's bundled "Xcode Dark/Light" themes also use); the values
+    are this Xcode's colors for those roles."""
     return [
         # 0-7 normal
-        p["markup_border"] if dark else "#000000",  # black
-        p["string"],                             # red
-        p["console_prompt_alt"],                 # green
-        p["number"] if dark else p["attribute"],  # yellow
-        p["url"],                                # blue
-        p["keyword"],                            # magenta
-        p["declaration_type"] if dark else p["declaration_other"],  # cyan
-        p["fg"] if dark else p["comment"],        # white
+        p["markup_border"] if variant == "dark" else p["selection"],  # black
+        p["string"],                # red
+        p["function"],              # green: project functions (teal)
+        p["number"] if variant == "dark" else p["preprocessor"],  # yellow (light: brown)
+        p["declaration_other"],     # blue
+        p["keyword"],               # magenta
+        p["function_system"],       # cyan: system functions (purple)
+        p["fg"],                    # white
         # 8-15 bright
-        p["comment"] if dark else p["comment_doc_keyword"],  # bright black
-        p["error"],                              # bright red
-        p["function"],                           # bright green
-        p["preprocessor"],                       # bright yellow (Xcode orange)
-        p["declaration_other"] if dark else p["breakpoint"],  # bright blue
-        p["class_system"],                       # bright magenta
-        p["type"],                               # bright cyan
-        "#ffffff" if dark else p["invisibles"],  # bright white
+        p["comment"],               # bright black
+        p["string"],                # bright red
+        p["type"],                  # bright green: project types (light teal)
+        p["preprocessor"],          # bright yellow (orange / brown)
+        p["declaration_type"],      # bright blue
+        p["keyword"],               # bright magenta
+        p["type_system"],           # bright cyan: system types (light purple)
+        p["fg"],                    # bright white
     ]
 
 
@@ -197,7 +199,7 @@ def write_lua(p: dict, variant: str, ver: str) -> None:
 
 
 def write_ghostty(p: dict, variant: str, ver: str) -> None:
-    out = ROOT / "ghostty" / "themes" / f"Xcode Default {variant.capitalize()}"
+    out = ROOT / "ghostty" / "themes" / f"Xcode {variant.capitalize()} Default"
     out.parent.mkdir(parents=True, exist_ok=True)
     lines = [f"# {HEADER.format(ver=ver, V=variant.capitalize())}"]
     lines += [f"palette = {i}={c}" for i, c in enumerate(ansi(p, variant))]

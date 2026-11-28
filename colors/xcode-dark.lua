@@ -1,2 +1,2 @@
-require("xcode").load("dark")
+require("xcode-colors").load("dark")
 vim.g.colors_name = "xcode-dark"

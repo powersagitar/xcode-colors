@@ -7,7 +7,7 @@ Usage:
 
 Outputs (relative to the repo root):
     palettes/xcode-{light,dark}.json       raw extracted palette (hex, sRGB)
-    lua/xcode/palettes/{light,dark}.lua    Neovim palette modules
+    lua/xcode-colors/palettes/{light,dark}.lua    Neovim palette modules
     ghostty/themes/Xcode {Light,Dark} Default
 """
 
@@ -187,7 +187,7 @@ def lua_key(k: str) -> str:
 
 
 def write_lua(p: dict, variant: str, ver: str) -> None:
-    out = ROOT / "lua" / "xcode" / "palettes" / f"{variant}.lua"
+    out = ROOT / "lua" / "xcode-colors" / "palettes" / f"{variant}.lua"
     out.parent.mkdir(parents=True, exist_ok=True)
     lines = [f"-- {HEADER.format(ver=ver, V=variant.capitalize())}", "return {"]
     lines += [f'  {lua_key(k)} = "{v}",' for k, v in p.items()]

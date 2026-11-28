@@ -16,10 +16,10 @@ The script reads the `.xccolortheme` plists from `SourceEditor.framework`. Color
 | Output | Purpose |
 | --- | --- |
 | `palettes/xcode-{light,dark}.json` | Raw extracted palette |
-| `lua/xcode/palettes/{light,dark}.lua` | Neovim palettes (generated) |
+| `lua/xcode-colors/palettes/{light,dark}.lua` | Neovim palettes (generated) |
 | `ghostty/themes/Xcode {Light,Dark} Default` | Ghostty themes (generated) |
 
-`lua/xcode/init.lua` assigns the palette colors to Neovim highlight groups. You edit this file by hand.
+`lua/xcode-colors/init.lua` assigns the palette colors to Neovim highlight groups. You edit this file by hand.
 
 ## Neovim
 
@@ -28,7 +28,6 @@ Install it with [lazy.nvim](https://github.com/folke/lazy.nvim):
 ```lua
 {
   "powersagitar/xcode-colors",
-  main = "xcode",
   lazy = false,
   priority = 1000,
   opts = {
@@ -37,7 +36,7 @@ Install it with [lazy.nvim](https://github.com/folke/lazy.nvim):
     terminal_colors = true,
   },
   config = function(_, opts)
-    require("xcode").setup(opts)
+    require("xcode-colors").setup(opts)
     vim.cmd.colorscheme("xcode")
   end,
 }
@@ -47,10 +46,9 @@ These keys are for lazy.nvim:
 
 | Key | Meaning |
 | --- | --- |
-| `main` | The Lua module that lazy.nvim loads. It's `xcode`, which doesn't match the repo name `xcode-colors`. |
 | `lazy = false` | Load the theme at startup instead of waiting for an event. |
 | `priority = 1000` | Load it before other plugins, so their highlights build on the colorscheme. |
-| `opts` | The table passed to `require("xcode").setup()`. |
+| `opts` | The table passed to `require("xcode-colors").setup()`. |
 | `config` | Runs after the plugin loads. It applies the options and then turns on the colorscheme. `setup()` only takes effect on the next `:colorscheme`, so it must come first. |
 
 The options in `opts` are all optional:

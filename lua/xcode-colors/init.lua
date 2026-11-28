@@ -319,7 +319,7 @@ function M.load(variant)
   if variant ~= "light" and variant ~= "dark" then
     variant = "dark"
   end
-  local p = require("xcode.palettes." .. variant)
+  local p = require("xcode-colors.palettes." .. variant)
 
   if vim.g.colors_name then
     vim.cmd("hi clear")

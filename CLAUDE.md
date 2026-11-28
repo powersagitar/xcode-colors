@@ -25,9 +25,9 @@ There's no build step or test suite. `extract.py` uses only the Python standard 
 
 Data flows one way: **Xcode plist → `scripts/extract.py` → generated palettes → hand-written highlight mapping**.
 
-- **Generated files. Don't hand-edit them; change `extract.py` and re-run it instead:** `palettes/*.json`, `lua/xcode/palettes/{light,dark}.lua`, and `ghostty/themes/Xcode {Light,Dark} Default`.
+- **Generated files. Don't hand-edit them; change `extract.py` and re-run it instead:** `palettes/*.json`, `lua/xcode-colors/palettes/{light,dark}.lua`, and `ghostty/themes/Xcode {Light,Dark} Default`.
 - **Hand-written files:**
-  - `lua/xcode/init.lua` maps palette keys to highlight groups. It derives UI shades with `blend()` and sets the terminal colors.
+  - `lua/xcode-colors/init.lua` maps palette keys to highlight groups. It derives UI shades with `blend()` and sets the terminal colors.
   - `colors/xcode*.lua` are the entry points.
 - **Palette keys:** `extract()` in `extract.py` defines one set of semantic names (`keyword`, `type_system`, `declaration_other`, …) from `xcode.syntax.*` and `DVT*` keys. The JSON, the Lua palettes and Ghostty all use these names. When you add a color, add it there first.
 - **Two plist sources per variant:**

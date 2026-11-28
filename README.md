@@ -23,14 +23,45 @@ The script reads the `.xccolortheme` plists from `SourceEditor.framework`. Color
 
 ## Neovim
 
-Install it like any plugin (lazy.nvim example):
+Install it with [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
-{ "powersagitar/xcode-colors", priority = 1000, config = function()
-  require("xcode").setup({ transparent = false, italic_comments = false, terminal_colors = true })
-  vim.cmd.colorscheme("xcode")
-end }
+{
+  "powersagitar/xcode-colors",
+  main = "xcode",
+  lazy = false,
+  priority = 1000,
+  opts = {
+    transparent = false,
+    italic_comments = false,
+    terminal_colors = true,
+  },
+  config = function(_, opts)
+    require("xcode").setup(opts)
+    vim.cmd.colorscheme("xcode")
+  end,
+}
 ```
+
+These keys are for lazy.nvim:
+
+| Key | Meaning |
+| --- | --- |
+| `main` | The Lua module that lazy.nvim loads. It's `xcode`, which doesn't match the repo name `xcode-colors`. |
+| `lazy = false` | Load the theme at startup instead of waiting for an event. |
+| `priority = 1000` | Load it before other plugins, so their highlights build on the colorscheme. |
+| `opts` | The table passed to `require("xcode").setup()`. |
+| `config` | Runs after the plugin loads. It applies the options and then turns on the colorscheme. `setup()` only takes effect on the next `:colorscheme`, so it must come first. |
+
+The options in `opts` are all optional:
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| `transparent` | `false` | Leaves the editor background unset, so the terminal background shows through. Floats and popups keep their background. |
+| `italic_comments` | `false` | Shows comments in italics. Xcode doesn't use italics, so this is off by default. |
+| `terminal_colors` | `true` | Sets the colors for Neovim's built-in terminal (`:terminal`), using the same 16 colors as the Ghostty theme. |
+
+If you're fine with the defaults, you can leave out `opts` and replace `config` with a single line in your init: `vim.cmd.colorscheme("xcode")`.
 
 - `colorscheme xcode` uses the `background` setting, and `:set background=light|dark` switches between the variants.
 - `colorscheme xcode-light` or `colorscheme xcode-dark` always loads that variant.

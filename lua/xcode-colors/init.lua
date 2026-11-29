@@ -36,7 +36,9 @@ function M.highlights(p, variant)
   local ui = {
     float = dark and blend(p.fg, p.bg, 0.05) or blend(p.fg, p.bg, 0.04),
     panel = p.markup_bg,
-    border = p.markup_border,
+    -- markup_border is a hairline meant for a filled markup_bg; on the plain
+    -- background it's nearly invisible, so borders use the comment color.
+    border = p.comment,
     muted = blend(p.fg, p.bg, 0.45),
     line_nr = p.invisibles,
     pmenu_sel = p.selection,

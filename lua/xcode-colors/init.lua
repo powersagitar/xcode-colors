@@ -298,6 +298,7 @@ function M.highlights(p, variant)
     GitSignsAdd = { fg = ok },
     GitSignsChange = { fg = p.breakpoint },
     GitSignsDelete = { fg = p.error },
+    SnacksStatusColumnMark = { fg = p.mark, bold = true }, -- Xcode's `// MARK:` color
     TelescopeBorder = { link = "FloatBorder" },
     TelescopeSelection = { link = "PmenuSel" },
     TelescopeMatching = { fg = p.keyword, bold = true },

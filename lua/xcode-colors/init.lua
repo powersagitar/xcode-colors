@@ -244,7 +244,9 @@ function M.highlights(p, variant)
     ["@markup.link"] = { fg = p.url },
     ["@markup.link.label"] = { fg = p.url },
     ["@markup.link.url"] = { fg = p.url, underline = true },
-    ["@markup.raw"] = { fg = p.markup_inline_code },
+    -- Xcode's Quick Help inline-code color. Xcode also switches to a monospace
+    -- font for inline code; a terminal can't, so bold italic stands in for it.
+    ["@markup.raw"] = { fg = p.markup_inline_code, italic = true, bold = true },
     ["@markup.list"] = { fg = p["function"] },
     ["@markup.list.checked"] = { fg = ok },
     ["@markup.list.unchecked"] = { fg = ui.muted },

@@ -301,6 +301,8 @@ function M.highlights(p, variant)
     GitSignsChange = { fg = p.breakpoint },
     GitSignsDelete = { fg = p.error },
     SnacksStatusColumnMark = { fg = p.mark, bold = true }, -- Xcode's `// MARK:` color
+    -- Snacks links this to NonText (invisibles), which is unreadable for text.
+    SnacksPickerDir = { fg = p.comment },
     TelescopeBorder = { link = "FloatBorder" },
     TelescopeSelection = { link = "PmenuSel" },
     TelescopeMatching = { fg = p.keyword, bold = true },

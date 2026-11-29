@@ -244,7 +244,7 @@ function M.highlights(p, variant)
     ["@markup.link"] = { fg = p.url },
     ["@markup.link.label"] = { fg = p.url },
     ["@markup.link.url"] = { fg = p.url, underline = true },
-    ["@markup.raw"] = { fg = p.markup_code },
+    ["@markup.raw"] = { fg = p.markup_inline_code },
     ["@markup.list"] = { fg = p["function"] },
     ["@markup.list.checked"] = { fg = ok },
     ["@markup.list.unchecked"] = { fg = ui.muted },

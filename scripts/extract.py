@@ -82,6 +82,7 @@ def extract(xcode: Path, variant: str) -> dict:
         "markup_bg": c("DVTMarkupTextBackgroundColor"),
         "markup_border": c("DVTMarkupTextBorderColor"),
         "link": c("DVTMarkupTextLinkColor"),
+        "markup_inline_code": c("DVTMarkupTextInlineCodeColor"),
         "instruction_pointer": c("DVTDebuggerInstructionPointerColor"),
         "console_prompt": c("DVTConsoleDebuggerPromptTextColor"),
         "console_prompt_alt": flatten(dvt["DVTConsoleDebuggerPromptTextColor"], bg),

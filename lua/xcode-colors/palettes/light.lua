@@ -9,6 +9,7 @@ return {
   markup_bg = "#f5f5f5",
   markup_border = "#e1e1e1",
   link = "#0e0eff",
+  markup_inline_code = "#4d4d4d",
   instruction_pointer = "#b4cc8b",
   console_prompt = "#5170ff",
   console_prompt_alt = "#277e1e",

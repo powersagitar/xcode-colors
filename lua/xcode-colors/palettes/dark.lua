@@ -11,6 +11,7 @@ return {
   link = "#543fe4",
   markup_inline_code = "#bcbcbd",
   instruction_pointer = "#1f4f57",
+  find_highlight = "#ffff00",
   console_prompt = "#41b645",
   console_prompt_alt = "#4fc941",
   error = "#f74a4a",

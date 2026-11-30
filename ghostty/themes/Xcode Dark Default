@@ -21,3 +21,7 @@ cursor-color = #ffffff
 cursor-text = #1f1f24
 selection-background = #515b70
 selection-foreground = #ddddde
+search-background = #414249
+search-foreground = #ddddde
+search-selected-background = #ffff00
+search-selected-foreground = #1f1f24

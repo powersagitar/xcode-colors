@@ -60,6 +60,28 @@ def load_theme(xcode: Path, variant: str) -> tuple[dict, dict]:
     return se, dvt
 
 
+# Xcode's bright yellow find indicator (Find, force-click, jump to definition)
+# isn't in the theme plists; it's AppKit's NSColor.findHighlightColor, queried
+# per appearance with the given Xcode's Swift toolchain.
+FIND_HIGHLIGHT_SWIFT = """
+import AppKit
+let name: NSAppearance.Name = CommandLine.arguments[1] == "dark" ? .darkAqua : .aqua
+NSAppearance(named: name)!.performAsCurrentDrawingAppearance {
+    let c = NSColor.findHighlightColor.usingColorSpace(.sRGB)!
+    print(c.redComponent, c.greenComponent, c.blueComponent, c.alphaComponent)
+}
+"""
+
+
+def find_highlight(xcode: Path, variant: str) -> str:
+    out = subprocess.run(
+        ["xcrun", "swift", "-", variant], input=FIND_HIGHLIGHT_SWIFT,
+        capture_output=True, text=True, check=True,
+        env={"PATH": "/usr/bin:/bin", "DEVELOPER_DIR": str(xcode / "Contents/Developer")},
+    )
+    return out.stdout.strip()
+
+
 def extract(xcode: Path, variant: str) -> dict:
     se, dvt = load_theme(xcode, variant)
     bg = se["DVTSourceTextBackground"]
@@ -84,6 +106,7 @@ def extract(xcode: Path, variant: str) -> dict:
         "link": c("DVTMarkupTextLinkColor"),
         "markup_inline_code": c("DVTMarkupTextInlineCodeColor"),
         "instruction_pointer": c("DVTDebuggerInstructionPointerColor"),
+        "find_highlight": flatten(find_highlight(xcode, variant), bg),
         "console_prompt": c("DVTConsoleDebuggerPromptTextColor"),
         "console_prompt_alt": flatten(dvt["DVTConsoleDebuggerPromptTextColor"], bg),
         # scrollbar markers (diagnostics / diff)
@@ -211,6 +234,10 @@ def write_ghostty(p: dict, variant: str, ver: str) -> None:
         f"cursor-text = {p['bg']}",
         f"selection-background = {p['selection']}",
         f"selection-foreground = {p['fg']}",
+        f"search-background = {p['markup_border']}",
+        f"search-foreground = {p['fg']}",
+        f"search-selected-background = {p['find_highlight']}",
+        f"search-selected-foreground = {p['bg'] if variant == 'dark' else p['fg']}",
     ]
     out.write_text("\n".join(lines) + "\n")
 

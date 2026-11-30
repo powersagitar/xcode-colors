@@ -42,7 +42,8 @@ function M.highlights(p, variant)
     muted = blend(p.fg, p.bg, 0.45),
     line_nr = p.invisibles,
     pmenu_sel = p.selection,
-    inc_search = p.warning,
+    -- Xcode's find indicator yellow (AppKit findHighlightColor).
+    inc_search = p.find_highlight,
     diff_add = blend(p.console_prompt_alt, p.bg, dark and 0.18 or 0.15),
     diff_del = blend(p.error, p.bg, dark and 0.18 or 0.15),
     diff_text = dark and blend(p.preprocessor, p.bg, 0.15) or blend(p.warning, p.bg, 0.12),

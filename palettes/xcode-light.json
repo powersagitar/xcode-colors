@@ -13,6 +13,7 @@
     "link": "#0e0eff",
     "markup_inline_code": "#4d4d4d",
     "instruction_pointer": "#b4cc8b",
+    "find_highlight": "#ffff00",
     "console_prompt": "#5170ff",
     "console_prompt_alt": "#277e1e",
     "error": "#f74a4a",

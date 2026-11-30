@@ -53,6 +53,9 @@ function M.highlights(p, variant)
   local hint = p.comment_doc_keyword
   local info = p.declaration_other
   local ok = p.console_prompt_alt
+  -- Xcode's warning yellow is only ~1.8:1 on the light background, so light
+  -- foregrounds use Xcode's dark-gold attribute color instead.
+  local warn = dark and p.warning or p.attribute
 
   local h = {
     -- Editor UI ------------------------------------------------------------
@@ -111,7 +114,7 @@ function M.highlights(p, variant)
     WildMenu = { link = "PmenuSel" },
     QuickFixLine = { bg = p.selection },
     SpellBad = { undercurl = true, sp = p.error },
-    SpellCap = { undercurl = true, sp = p.warning },
+    SpellCap = { undercurl = true, sp = warn },
     SpellLocal = { undercurl = true, sp = info },
     SpellRare = { undercurl = true, sp = hint },
 
@@ -165,17 +168,17 @@ function M.highlights(p, variant)
 
     -- Diagnostics ----------------------------------------------------------
     DiagnosticError = { fg = p.error },
-    DiagnosticWarn = { fg = p.warning },
+    DiagnosticWarn = { fg = warn },
     DiagnosticInfo = { fg = info },
     DiagnosticHint = { fg = hint },
     DiagnosticOk = { fg = ok },
     DiagnosticUnderlineError = { undercurl = true, sp = p.error },
-    DiagnosticUnderlineWarn = { undercurl = true, sp = p.warning },
+    DiagnosticUnderlineWarn = { undercurl = true, sp = warn },
     DiagnosticUnderlineInfo = { undercurl = true, sp = info },
     DiagnosticUnderlineHint = { undercurl = true, sp = hint },
     DiagnosticUnderlineOk = { undercurl = true, sp = ok },
     DiagnosticVirtualTextError = { fg = p.error, bg = blend(p.error, p.bg, 0.10) },
-    DiagnosticVirtualTextWarn = { fg = p.warning, bg = blend(p.warning, p.bg, 0.10) },
+    DiagnosticVirtualTextWarn = { fg = warn, bg = blend(p.warning, p.bg, 0.10) },
     DiagnosticVirtualTextInfo = { fg = info, bg = blend(info, p.bg, 0.10) },
     DiagnosticVirtualTextHint = { fg = hint, bg = blend(hint, p.bg, 0.10) },
     DiagnosticUnnecessary = { fg = ui.muted },
@@ -233,7 +236,7 @@ function M.highlights(p, variant)
     ["@comment"] = { link = "Comment" },
     ["@comment.documentation"] = { fg = p.comment_doc, italic = cfg.italic_comments },
     ["@comment.error"] = { fg = p.error, bold = true },
-    ["@comment.warning"] = { fg = p.warning, bold = true },
+    ["@comment.warning"] = { fg = warn, bold = true },
     ["@comment.todo"] = { fg = p.mark, bold = true },
     ["@comment.note"] = { fg = p.mark, bold = true },
     ["@markup.strong"] = { bold = true },

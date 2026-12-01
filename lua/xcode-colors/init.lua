@@ -46,6 +46,8 @@ function M.highlights(p, variant)
     inc_search = p.find_highlight,
     diff_add = blend(p.console_prompt_alt, p.bg, dark and 0.18 or 0.15),
     diff_del = blend(p.error, p.bg, dark and 0.18 or 0.15),
+    -- Changed lines get a fainter wash of the same hue DiffText uses.
+    diff_change = dark and blend(p.preprocessor, p.bg, 0.07) or blend(p.warning, p.bg, 0.06),
     diff_text = dark and blend(p.preprocessor, p.bg, 0.15) or blend(p.warning, p.bg, 0.12),
   }
   -- lunacookies/vim-colors-xcode uses a few roles differently per variant.
@@ -83,7 +85,7 @@ function M.highlights(p, variant)
     Search = { fg = p.fg, bg = p.markup_border },
     IncSearch = { fg = dark and p.bg or p.fg, bg = ui.inc_search },
     CurSearch = { link = "IncSearch" },
-    Substitute = { fg = p.bg, bg = p.string },
+    Substitute = { link = "IncSearch" },
     MatchParen = { fg = p.fg, bg = p.selection },
     NonText = { fg = p.invisibles },
     Whitespace = { fg = p.invisibles },
@@ -122,14 +124,11 @@ function M.highlights(p, variant)
     -- Diff -----------------------------------------------------------------
     DiffAdd = { fg = dark and p.type or nil, bg = ui.diff_add },
     DiffDelete = { fg = dark and p.string or nil, bg = ui.diff_del },
-    DiffChange = { fg = dark and p.preprocessor or nil },
+    DiffChange = { fg = dark and p.preprocessor or nil, bg = ui.diff_change },
     DiffText = { fg = dark and p.preprocessor or nil, bg = ui.diff_text },
     Added = { fg = ok },
     Removed = { fg = p.error },
     Changed = { fg = p.breakpoint },
-    diffAdded = { link = "Added" },
-    diffRemoved = { link = "Removed" },
-    diffChanged = { link = "Changed" },
 
     -- Syntax (legacy) ------------------------------------------------------
     Comment = { fg = p.comment, italic = cfg.italic_comments },
@@ -192,7 +191,6 @@ function M.highlights(p, variant)
     LspInlayHint = { fg = ui.muted, bg = p.markup_bg },
     LspCodeLens = { fg = ui.muted },
     LspSignatureActiveParameter = { bold = true, underline = true },
-    LspInfoBorder = { link = "FloatBorder" },
 
     -- Treesitter -----------------------------------------------------------
     ["@variable"] = { fg = p.fg },
@@ -301,26 +299,12 @@ function M.highlights(p, variant)
     ["@lsp.typemod.variable.readonly"] = { fg = p.constant },
 
     -- Plugins --------------------------------------------------------------
-    GitSignsAdd = { fg = ok },
-    GitSignsChange = { fg = p.breakpoint },
-    GitSignsDelete = { fg = p.error },
+    -- Plugins pick up the theme through their default links to core groups.
+    -- Only override a plugin group when that link lands on the wrong role.
+    -- Snacks links this to DiagnosticHint, but marks aren't diagnostics.
     SnacksStatusColumnMark = { fg = p.mark, bold = true }, -- Xcode's `// MARK:` color
     -- Snacks links this to NonText (invisibles), which is unreadable for text.
     SnacksPickerDir = { fg = p.comment },
-    TelescopeBorder = { link = "FloatBorder" },
-    TelescopeSelection = { link = "PmenuSel" },
-    TelescopeMatching = { fg = p.keyword, bold = true },
-    BlinkCmpMenu = { link = "Pmenu" },
-    BlinkCmpMenuSelection = { link = "PmenuSel" },
-    BlinkCmpMenuBorder = { link = "FloatBorder" },
-    CmpItemAbbrMatch = { fg = p.fg, bold = true },
-    CmpItemAbbrMatchFuzzy = { link = "CmpItemAbbrMatch" },
-    CmpItemKind = { fg = p.keyword },
-    MiniStatuslineModeNormal = { fg = p.bg, bg = p.declaration_other, bold = true },
-    MiniStatuslineModeInsert = { fg = p.bg, bg = ok, bold = true },
-    MiniStatuslineModeVisual = { fg = p.bg, bg = p.keyword, bold = true },
-    IblIndent = { fg = p.invisibles, nocombine = true },
-    IblScope = { fg = ui.line_nr, nocombine = true },
   }
   return h
 end

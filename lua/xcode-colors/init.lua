@@ -36,9 +36,9 @@ function M.highlights(p, variant)
   local ui = {
     float = dark and blend(p.fg, p.bg, 0.05) or blend(p.fg, p.bg, 0.04),
     panel = p.markup_bg,
-    -- markup_border is a hairline meant for a filled markup_bg; on the plain
-    -- background it's nearly invisible, so borders use the comment color.
-    border = p.comment,
+    -- Xcode's dark comment gray is only ~3.7:1 on its background (light is
+    -- ~5.4:1), so dark uses the lighter doc-comment-keyword gray of the same hue.
+    border = dark and p.comment_doc_keyword or p.comment,
     muted = blend(p.fg, p.bg, 0.45),
     line_nr = p.invisibles,
     pmenu_sel = p.selection,

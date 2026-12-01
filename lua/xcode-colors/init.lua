@@ -34,7 +34,7 @@ function M.highlights(p, variant)
 
   -- Derived UI shades.
   local ui = {
-    float = dark and blend(p.fg, p.bg, 0.05) or blend(p.fg, p.bg, 0.04),
+    float = bg,
     panel = p.markup_bg,
     -- Xcode's dark comment gray is only ~3.7:1 on its background (light is
     -- ~5.4:1), so dark uses the lighter doc-comment-keyword gray of the same hue.

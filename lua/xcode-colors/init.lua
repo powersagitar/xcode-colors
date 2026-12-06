@@ -128,7 +128,8 @@ function M.highlights(p, variant)
     DiffText = { fg = dark and p.preprocessor or nil, bg = ui.diff_text },
     Added = { fg = ok },
     Removed = { fg = p.error },
-    Changed = { fg = p.breakpoint },
+    -- Same hue as DiffChange/DiffText, so signs and changed lines agree.
+    Changed = { fg = dark and p.preprocessor or warn },
 
     -- Syntax (legacy) ------------------------------------------------------
     Comment = { fg = p.comment, italic = cfg.italic_comments },

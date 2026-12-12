@@ -17,7 +17,7 @@ The script reads the `.xccolortheme` plists from `SourceEditor.framework`. Color
 | --- | --- |
 | `palettes/xcode-{light,dark}.json` | Raw extracted palette |
 | `lua/xcode-colors/palettes/{light,dark}.lua` | Neovim palettes (generated) |
-| `ghostty/themes/Xcode {Light,Dark} Default` | Ghostty themes (generated) |
+| `ghostty/Xcode {Light,Dark} Default` | Ghostty themes (generated) |
 
 `lua/xcode-colors/init.lua` assigns the palette colors to Neovim highlight groups. You edit this file by hand.
 
@@ -72,7 +72,7 @@ Copy the themes into Ghostty's themes directory:
 
 ```sh
 mkdir -p ~/.config/ghostty/themes
-cp ghostty/themes/* ~/.config/ghostty/themes/
+cp ghostty/* ~/.config/ghostty/themes/
 ```
 
 Then put this in `~/.config/ghostty/config` so the theme follows the macOS appearance:

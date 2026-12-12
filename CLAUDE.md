@@ -13,7 +13,7 @@ python3 -I scripts/extract.py                    # regenerate from /Applications
 python3 -I scripts/extract.py --xcode /path/to/Xcode-beta.app
 
 # Validate the Ghostty themes (exit 0 = valid)
-/Applications/Ghostty.app/Contents/MacOS/ghostty +validate-config --config-file="$PWD/ghostty/themes/Xcode Dark Default"
+/Applications/Ghostty.app/Contents/MacOS/ghostty +validate-config --config-file="$PWD/ghostty/Xcode Dark Default"
 
 # Smoke-test the Neovim colorscheme with the repo on the runtimepath
 nvim --headless -u NONE --cmd "set rtp^=$PWD" -c "colorscheme xcode-dark" -c q
@@ -25,7 +25,7 @@ There's no build step or test suite. `extract.py` uses only the Python standard 
 
 Data flows one way: **Xcode plist → `scripts/extract.py` → generated palettes → hand-written highlight mapping**.
 
-- **Generated files. Don't hand-edit them; change `extract.py` and re-run it instead:** `palettes/*.json`, `lua/xcode-colors/palettes/{light,dark}.lua`, and `ghostty/themes/Xcode {Light,Dark} Default`.
+- **Generated files. Don't hand-edit them; change `extract.py` and re-run it instead:** `palettes/*.json`, `lua/xcode-colors/palettes/{light,dark}.lua`, and `ghostty/Xcode {Light,Dark} Default`.
 - **Hand-written files:**
   - `lua/xcode-colors/init.lua` maps palette keys to highlight groups. It derives UI shades with `blend()` and sets the terminal colors.
   - `colors/xcode*.lua` are the entry points.

@@ -8,7 +8,7 @@ Usage:
 Outputs (relative to the repo root):
     palettes/xcode-{light,dark}.json       raw extracted palette (hex, sRGB)
     lua/xcode-colors/palettes/{light,dark}.lua    Neovim palette modules
-    ghostty/themes/Xcode {Light,Dark} Default
+    ghostty/Xcode {Light,Dark} Default
 """
 
 from __future__ import annotations
@@ -223,7 +223,7 @@ def write_lua(p: dict, variant: str, ver: str) -> None:
 
 
 def write_ghostty(p: dict, variant: str, ver: str) -> None:
-    out = ROOT / "ghostty" / "themes" / f"Xcode {variant.capitalize()} Default"
+    out = ROOT / "ghostty" / f"Xcode {variant.capitalize()} Default"
     out.parent.mkdir(parents=True, exist_ok=True)
     lines = [f"# {HEADER.format(ver=ver, V=variant.capitalize())}"]
     lines += [f"palette = {i}={c}" for i, c in enumerate(ansi(p, variant))]
